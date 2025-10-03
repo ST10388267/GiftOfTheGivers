@@ -1,0 +1,48 @@
+@page
+@model GiftOfTheGivers.ReliefSystem.Pages.Incidents.CreateModel
+@{
+    ViewData["Title"] = "Create Incident";
+}
+
+<h1>Create Incident</h1>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="Incident.Title"></label>
+        <input asp-for="Incident.Title" class="form-control" />
+        <span asp-validation-for="Incident.Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Incident.Category"></label>
+        <input asp-for="Incident.Category" class="form-control" />
+        <span asp-validation-for="Incident.Category" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Incident.Severity"></label>
+        <select asp-for="Incident.Severity" class="form-control">
+            <option>Low</option>
+            <option>Moderate</option>
+            <option>High</option>
+            <option>Critical</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Incident.City"></label>
+        <input asp-for="Incident.City" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Incident.Province"></label>
+        <input asp-for="Incident.Province" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-page="Index" class="btn btn-secondary">Back to list</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

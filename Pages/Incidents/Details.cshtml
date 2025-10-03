@@ -1,0 +1,26 @@
+@page "{id:int}"
+@model GiftOfTheGivers.ReliefSystem.Pages.Incidents.DetailsModel
+@{
+    ViewData["Title"] = "Incident Details";
+}
+<h1>Incident Details</h1>
+
+<div>
+    <h4>@Model.Incident.Title</h4>
+    <dl class="row">
+        <dt class="col-sm-2">Category</dt>
+        <dd class="col-sm-10">@Model.Incident.Category</dd>
+        <dt class="col-sm-2">Severity</dt>
+        <dd class="col-sm-10">@Model.Incident.Severity</dd>
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-10">@Model.Incident.Status</dd>
+        <dt class="col-sm-2">City</dt>
+        <dd class="col-sm-10">@Model.Incident.City</dd>
+        <dt class="col-sm-2">Province</dt>
+        <dd class="col-sm-10">@Model.Incident.Province</dd>
+        <dt class="col-sm-2">Created</dt>
+        <dd class="col-sm-10">@Model.Incident.CreatedAt.ToString("g")</dd>
+    </dl>
+</div>
+
+<a asp-page="Index" class="btn btn-secondary">Back to list</a>

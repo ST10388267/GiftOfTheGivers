@@ -1,0 +1,36 @@
+@page
+@model GiftOfTheGivers.ReliefSystem.Pages.Donations.CreateModel
+@{
+    ViewData["Title"] = "Create Donation";
+}
+<h1>Create Donation</h1>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="Donation.ItemName"></label>
+        <input asp-for="Donation.ItemName" class="form-control" />
+        <span asp-validation-for="Donation.ItemName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Donation.Type"></label>
+        <input asp-for="Donation.Type" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Donation.Quantity"></label>
+        <input asp-for="Donation.Quantity" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Donation.Unit"></label>
+        <input asp-for="Donation.Unit" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-page="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

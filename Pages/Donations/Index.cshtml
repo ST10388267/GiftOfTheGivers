@@ -1,0 +1,24 @@
+@page
+@model GiftOfTheGivers.ReliefSystem.Pages.Donations.IndexModel
+@{
+    ViewData["Title"] = "Donations";
+}
+<h1>Donations</h1>
+<p><a class="btn btn-primary" asp-page="Create">Create Donation</a></p>
+
+<table class="table table-striped">
+    <thead><tr><th>Item</th><th>Type</th><th>Qty</th><th>Unit</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+        @foreach(var d in Model.DonationList)
+    {
+        <tr>
+            <td>@d.ItemName</td>
+            <td>@d.Type</td>
+            <td>@d.Quantity</td>
+            <td>@d.Unit</td>
+            <td>@d.Status</td>
+            <td><a class="btn btn-sm btn-info" asp-page="Create">View</a></td>
+        </tr>
+    }
+    </tbody>
+</table>
