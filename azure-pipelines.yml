@@ -1,0 +1,48 @@
+trigger:
+- main  # This ensures the pipeline is triggered when changes are made to the main branch.
+
+pool:
+  vmImage: 'windows-latest'  # Use the latest Windows image.
+
+steps:
+- task: UseDotNet@2
+  inputs:
+    packageType: 'sdk'
+    version: '8.x'  # Adjust if your project uses a different .NET version.
+    installationPath: $(Agent.ToolsDirectory)/dotnet
+
+- task: Restore@2
+  inputs:
+    restoreSolution: '**/*.sln'
+
+- task: Build@1
+  inputs:
+    solution: '**/*.sln'
+    platform: 'Any CPU'
+    configuration: 'Release'
+
+- task: Test@2
+  inputs:
+    testSelector: 'testAssemblies'
+    testAssemblyVer: 'latest'
+    testResultsFiles: '**/TestResults/*.xml'
+    failTaskOnFailedTests: true
+
+- task: PublishTestResults@2
+  inputs:
+    testResultsFiles: '**/TestResults/*.xml'
+    testRunTitle: 'Test Run Results'
+    mergeTestResults: true
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathToPublish: '$(Build.ArtifactStagingDirectory)'
+    artifactName: 'drop'
+    publishLocation: 'Container'
+
+- task: AzureWebApp@1
+  inputs:
+    azureSubscription: '<your-azure-subscription>'
+    appName: '<your-app-name>'
+    package: '$(Build.ArtifactStagingDirectory)/drop/*.zip'  # Path to your zip artifact
+    deploymentMethod: 'auto'
